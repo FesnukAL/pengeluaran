@@ -38,7 +38,7 @@ return [
     'telegram' => [
         'bot_token' => env('TELEGRAM_BOT_TOKEN'),
         'chat_id'   => env('TELEGRAM_CHAT_ID'),
-        'cron_key'  => env('TELEGRAM_CRON_KEY', 'albar-cron-secret'),
+        'cron_key'  => env('TELEGRAM_CRON_KEY'),
     ],
 
 ];

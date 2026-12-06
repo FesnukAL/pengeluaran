@@ -13,8 +13,11 @@ Route::get('/', function () {
 
 // Endpoint Webhook Cron Gratis untuk Hosting (misal dipanggil oleh cron-job.org setiap pagi/malam)
 Route::get('/api/telegram-cron', function (Request $request) {
-    $secret = config('services.telegram.cron_key') ?: env('TELEGRAM_CRON_KEY', 'albar-cron-secret');
-    if ($request->query('key') !== $secret) {
+    $secret = config('services.telegram.cron_key');
+    $providedKey = $request->query('key');
+
+    // Wajib ada TELEGRAM_CRON_KEY di .env; tolak semua request jika kosong/tidak cocok
+    if (! is_string($secret) || trim($secret) === '' || ! is_string($providedKey) || ! hash_equals($secret, $providedKey)) {
         return response()->json(['status' => 'error', 'message' => 'Unauthorized key'], 401);
     }
     $tipe = $request->query('tipe', 'pengingat'); // 'pengingat' atau 'laporan'

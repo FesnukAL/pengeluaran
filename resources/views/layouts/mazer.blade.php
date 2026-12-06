@@ -500,8 +500,7 @@
                     <span class="badge bg-light-primary text-primary fw-semibold px-3 py-2 rounded-pill">
                         <i class="bi bi-person-circle me-1"></i> {{ auth()->user()->name }}
                     </span>
-                    <form method="POST" action="{{ route('logout') }}" class="d-inline">
-                        @csrf
+                    <form method="POST" action="{{ route('logout') }}" class="d-inline">                        @csrf
                         <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill px-3 shadow-sm" title="Keluar">
                             <i class="bi bi-box-arrow-right"></i> Logout
                         </button>
